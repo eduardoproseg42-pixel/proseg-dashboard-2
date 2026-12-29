@@ -1,0 +1,20 @@
+# Secrets e ambiente
+.env
+**/.env
+credentials/
+**/credentials/
+**/service-account*.json
+*-service-account*.json
+
+# Node
+node_modules/
+**/node_modules/
+npm-debug.log*
+pncp-sync/output/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,21 @@
+{
+  "name": "proseg-pncp-sync",
+  "version": "1.0.0",
+  "description": "Sincroniza licitações abertas do PNCP para Google Sheets (aba LICITAÇÕES) do Dashboard PROSEG",
+  "type": "module",
+  "main": "src/sync.js",
+  "scripts": {
+    "sync": "node src/sync.js",
+    "sync:csv": "node src/sync.js --out csv",
+    "sync:json": "node src/sync.js --out json",
+    "sync:sheets": "node src/sync.js --out sheets",
+    "test:pncp": "node src/pncp.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "dotenv": "^16.4.7"
+  }
+}
