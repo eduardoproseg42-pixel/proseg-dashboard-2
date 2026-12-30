@@ -30,7 +30,7 @@ on:
       max_pages:
         description: 'Máx. páginas por UF (50 itens/página)'
         required: false
-        default: '10'
+        default: '3'
 
 permissions:
   contents: read
