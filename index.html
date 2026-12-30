@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" data-company="all">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PROSEG Platform — Gestão Modular</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1871,6 +1871,97 @@
       }
     }
 
+
+    /* === Módulos: filtros, cards e anti-corte === */
+    .module-panel { min-width: 0; max-width: 100%; }
+    .module-filters {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 0 0 14px; padding: 10px 12px;
+      background: var(--bg-elevated, rgba(255,255,255,0.03));
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .module-filters input[type="search"],
+    .module-filters select {
+      background: var(--bg-card, #1a1f2a);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      min-height: 36px;
+      max-width: 100%;
+    }
+    .module-filters input[type="search"] { flex: 1 1 180px; min-width: 140px; }
+    .module-filters select { flex: 0 1 auto; min-width: 120px; }
+    .module-filters .filter-count {
+      margin-left: auto; font-size: 0.78rem; color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .lic-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lic-card {
+      background: var(--bg-card, #1a1f2a);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .lic-card .lic-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .lic-card .lic-value { font-size: 1.35rem; font-weight: 700; font-family: 'Plus Jakarta Sans', Inter, sans-serif; }
+    .lic-card.accent-lime { border-color: rgba(180,244,59,0.35); }
+    .lic-card.accent-cyan { border-color: rgba(56,189,248,0.35); }
+    .lic-card.accent-amber { border-color: rgba(245,158,11,0.35); }
+    .lic-card.accent-purple { border-color: rgba(167,139,250,0.35); }
+    .lic-table-wrap, .data-table-wrap, .table-wrap {
+      width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .lic-table-wrap table, .data-table-wrap table, .table-wrap table {
+      width: 100%; min-width: 640px; border-collapse: collapse;
+    }
+    .lic-row-obj { max-width: 320px; white-space: normal; line-height: 1.35; font-size: 0.8rem; color: var(--text-secondary); }
+    .lic-link { color: var(--lime); text-decoration: none; font-size: 0.78rem; }
+    .lic-link:hover { text-decoration: underline; }
+    .orgao-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .orgao-chip {
+      border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.75rem; cursor: pointer;
+    }
+    .orgao-chip.active, .orgao-chip:hover { border-color: var(--lime); color: var(--lime); background: var(--lime-soft); }
+    .hint-banner {
+      padding: 12px 14px; border: 1px dashed var(--border); border-radius: 12px;
+      font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.45;
+    }
+    .hint-banner code { color: var(--lime); font-size: 0.8rem; }
+
+    /* Anti-corte global */
+    .main-workspace, .workspace-scroll, #moduleExtraPanel, .module-panel {
+      min-width: 0; max-width: 100%; box-sizing: border-box;
+    }
+    .app-shell { width: 100%; max-width: 100vw; overflow-x: hidden; }
+    .topbar { flex-wrap: wrap; }
+    img, svg, table { max-width: 100%; }
+
+    @media (max-width: 920px) {
+      .lic-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .module-filters .filter-count { width: 100%; margin-left: 0; }
+      .section-head-row { flex-wrap: wrap; gap: 8px; }
+      .top-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 600px) {
+      .lic-kpi-grid { grid-template-columns: 1fr 1fr; }
+      .lic-card .lic-value { font-size: 1.15rem; }
+      .nav-btn span:not(.nav-pill-count) { font-size: 0.82rem; }
+      .workspace-title, #workspaceTitle { font-size: 1.1rem !important; }
+    }
+    @media (max-width: 400px) {
+      .lic-kpi-grid { grid-template-columns: 1fr; }
+    }
+
     /* Monitores Ultrawide / 2K / 4K (>= 2200px) */
     @media (min-width: 2200px) {
       .bento-middle {
@@ -2015,12 +2106,6 @@
 
       <div class="nav-group">
         <div class="nav-group-label">Gestão</div>
-        <button type="button" class="nav-btn" data-nav="financeiro" data-module="financeiro">
-          <span class="nav-btn-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Financeiro</span>
-          </span>
-        </button>
         <button type="button" class="nav-btn" data-nav="licitacoes" data-module="licitacoes">
           <span class="nav-btn-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
@@ -2459,8 +2544,7 @@
       proseg: 'PROSEG',
       proservice: 'PROSERVICE',
       contratos: 'Contratos',
-      financeiro: 'Financeiro',
-      licitacoes: 'Licitações',
+            licitacoes: 'Licitações',
       operacional: 'Operacional',
       profissionais: 'Profissionais',
       orgaos: 'Órgãos Públicos',
@@ -3127,7 +3211,7 @@
       const showOverviewChrome = ['overview', 'proseg', 'proservice', 'contratos', 'operacional', 'pendencias'].includes(mod);
       if (overviewBlock) overviewBlock.style.display = showOverviewChrome ? '' : 'none';
       if (tableSection) {
-        tableSection.style.display = ['overview', 'proseg', 'proservice', 'contratos', 'operacional', 'pendencias', 'orgaos'].includes(mod) ? '' : 'none';
+        tableSection.style.display = ['overview', 'proseg', 'proservice', 'contratos', 'operacional', 'pendencias'].includes(mod) ? '' : 'none';
       }
 
       if (!extraBlock) return;
@@ -3135,107 +3219,107 @@
       extraBlock.hidden = true;
       extraBlock.innerHTML = '';
 
+      
+      // Financeiro removido temporariamente do menu — bloco inativo
       if (mod === 'financeiro') {
         extraBlock.hidden = false;
-        const fin = rawData.financeiro || [];
-        const receita = fin.filter(x => x.tipo === 'Receita').reduce((s, x) => s + (x.valor || 0), 0);
-        const despesa = fin.filter(x => x.tipo === 'Despesa').reduce((s, x) => s + (x.valor || 0), 0);
-        const pend = fin.filter(x => /pendent|atrasad|aberto/i.test(x.status || '')).length;
-        const fmtBRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-        // Fallback derivado de CLT quando a aba FINANCEIRO ainda não existe
-        const clt = base.filter(c => c.tipo === 'CLT');
-        const comFat = clt.filter(c => (c.checklistOperacional || []).some(x => /faturamento|salario|encargo/i.test(x.campo)));
-        const pendFat = comFat.filter(c => (c.checklistOperacional || []).some(x => /faturamento|salario|encargo/i.test(x.campo) && x.pendente));
-
-        if (fin.length) {
-          extraBlock.innerHTML = `
-            <section class="module-panel">
-              <div class="section-head-row"><h2>Financeiro</h2>
-                <span class="pill pill-ok">${fin.length} lançamentos · aba FINANCEIRO</span>
-              </div>
-              <div class="top-kpi-grid" style="margin-bottom:16px">
-                <div class="kpi-card"><div class="kpi-label">Receitas</div><div class="kpi-value">${fmtBRL(receita)}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Despesas</div><div class="kpi-value">${fmtBRL(despesa)}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Saldo</div><div class="kpi-value">${fmtBRL(receita - despesa)}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Pendências</div><div class="kpi-value">${pend}</div></div>
-              </div>
-              <div class="table-wrap"><table class="data-table"><thead><tr>
-                <th>Competência</th><th>Órgão/Contrato</th><th>Empresa</th><th>Tipo</th><th>Valor</th><th>Status</th><th>Vencimento</th>
-              </tr></thead><tbody>
-                ${fin.map(x => `<tr>
-                  <td>${esc(x.competencia)}</td><td>${esc(x.orgao)}</td><td>${esc(x.empresa)}</td>
-                  <td><span class="pill ${x.tipo==='Receita'?'pill-ok':'pill-warn'}">${esc(x.tipo)}</span></td>
-                  <td>${fmtBRL(x.valor||0)}</td><td>${esc(x.status)}</td><td>${esc(x.vencimento)}</td>
-                </tr>`).join('')}
-              </tbody></table></div>
-            </section>`;
-        } else {
-          extraBlock.innerHTML = `
-            <section class="module-panel">
-              <div class="section-head-row"><h2>Financeiro</h2>
-                <span class="pill pill-muted">Aguardando aba FINANCEIRO no Google Sheet</span>
-              </div>
-              <div class="empty-state" style="padding:20px;border:1px dashed var(--border);border-radius:12px;margin-bottom:16px">
-                <p style="margin:0 0 8px"><strong>Como ativar:</strong> crie no mesmo Google Sheet a aba <code>FINANCEIRO</code> com colunas:</p>
-                <p style="margin:0;font-size:13px;opacity:.85">Competência · Contrato/Órgão · Empresa · Tipo (Receita/Despesa) · Valor · Status · Vencimento · Observação</p>
-                <p style="margin:12px 0 0;font-size:13px">Enquanto isso, exibimos indicadores derivados dos contratos CLT (sem inventar valores).</p>
-              </div>
-              <div class="top-kpi-grid" style="margin-bottom:16px">
-                <div class="kpi-card"><div class="kpi-label">Contratos CLT</div><div class="kpi-value">${clt.length}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Com campos financeiros</div><div class="kpi-value">${comFat.length}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Pendências financeiras</div><div class="kpi-value">${pendFat.length}</div></div>
-              </div>
-              ${pendFat.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Órgão</th><th>Empresa</th><th>Analista</th><th>Status</th></tr></thead>
-                <tbody>${pendFat.map(c => `<tr><td>${esc(c.municipio||c.nome)}</td><td>${esc(c.empresa)}</td><td>${esc(c.analista)}</td><td><span class="pill pill-warn">Pendente</span></td></tr>`).join('')}</tbody></table></div>` : ''}
-            </section>`;
-        }
+        extraBlock.innerHTML = `<section class="module-panel"><div class="hint-banner">Módulo Financeiro temporariamente desativado. Use Contratos e Pendências para acompanhamento operacional.</div></section>`;
         return;
       }
 
       if (mod === 'licitacoes') {
         extraBlock.hidden = false;
         const lic = rawData.licitacoes || [];
-        const emAndamento = lic.filter(x => /andamento|abert|disput|analise|análise|proposta/i.test(x.status || '')).length;
-        const ganhos = lic.filter(x => /ganh|venc|adjudic|homolog/i.test(x.status || '') || /ganh|venc/i.test(x.resultado || '')).length;
-        const perdidos = lic.filter(x => /perd|desclassif|fracass/i.test(x.status || '') || /perd/i.test(x.resultado || '')).length;
-        const fmtBRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const fmtBRL = v => (v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const emAndamento = lic.filter(x => /andamento|abert|disput|analise|análise|proposta|divulgada/i.test(x.status || '')).length;
+        const valorTotal = lic.reduce((s, x) => s + (Number(x.valor) || 0), 0);
+        const ufs = [...new Set(lic.map(x => x._uf || (x.orgao || '').split('/').pop() || '').filter(Boolean))];
 
-        if (lic.length) {
+        if (!lic.length) {
           extraBlock.innerHTML = `
             <section class="module-panel">
               <div class="section-head-row"><h2>Licitações</h2>
-                <span class="pill pill-ok">${lic.length} processos · aba LICITAÇÕES</span>
+                <span class="pill pill-muted">Aguardando dados do PNCP</span>
               </div>
-              <div class="top-kpi-grid" style="margin-bottom:16px">
-                <div class="kpi-card"><div class="kpi-label">Total</div><div class="kpi-value">${lic.length}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Em andamento</div><div class="kpi-value">${emAndamento}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Ganhos</div><div class="kpi-value">${ganhos}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Perdidos / outros</div><div class="kpi-value">${perdidos}</div></div>
+              <div class="hint-banner">
+                <strong>Como popular:</strong> rode o sync PNCP (<code>pncp-sync</code> ou GitHub Actions) para gravar na aba <code>LICITAÇÕES</code> do Google Sheet.
+                Colunas: Nº Processo · Órgão · Modalidade · Objeto · Empresa · Status · Valor Estimado · Data · Resultado.
+                Depois clique em <strong>Atualizar</strong>.
               </div>
-              <div class="table-wrap"><table class="data-table"><thead><tr>
-                <th>Processo</th><th>Órgão</th><th>Modalidade</th><th>Objeto</th><th>Empresa</th><th>Status</th><th>Valor</th><th>Resultado</th>
-              </tr></thead><tbody>
-                ${lic.map(x => `<tr>
-                  <td>${esc(x.processo)}</td><td>${esc(x.orgao)}</td><td>${esc(x.modalidade)}</td>
-                  <td>${esc(x.objeto)}</td><td>${esc(x.empresa)}</td><td>${esc(x.status)}</td>
-                  <td>${x.valor ? fmtBRL(x.valor) : '—'}</td><td>${esc(x.resultado)}</td>
-                </tr>`).join('')}
-              </tbody></table></div>
-            </section>`;
-        } else {
-          extraBlock.innerHTML = `
-            <section class="module-panel">
-              <div class="section-head-row"><h2>Licitações</h2>
-                <span class="pill pill-muted">Aguardando aba LICITAÇÕES no Google Sheet</span>
-              </div>
-              <div class="empty-state" style="padding:20px;border:1px dashed var(--border);border-radius:12px">
-                <p style="margin:0 0 8px"><strong>Como ativar:</strong> crie a aba <code>LICITAÇÕES</code> com colunas:</p>
-                <p style="margin:0;font-size:13px;opacity:.85">Nº Processo · Órgão · Modalidade · Objeto · Empresa · Status · Valor Estimado · Data Abertura · Resultado</p>
-                <p style="margin:12px 0 0;font-size:13px">Nenhum dado fictício é gerado. Após criar a aba e preencher, clique em Atualizar.</p>
+              <div class="lic-kpi-grid">
+                <div class="lic-card"><div class="lic-label">Processos</div><div class="lic-value">0</div></div>
+                <div class="lic-card"><div class="lic-label">Em andamento</div><div class="lic-value">0</div></div>
+                <div class="lic-card"><div class="lic-label">Valor estimado</div><div class="lic-value">—</div></div>
+                <div class="lic-card"><div class="lic-label">UFs</div><div class="lic-value">0</div></div>
               </div>
             </section>`;
+          return;
         }
+
+        extraBlock.innerHTML = `
+          <section class="module-panel" id="licPanel">
+            <div class="section-head-row">
+              <h2>Licitações</h2>
+              <span class="pill pill-ok">${lic.length} processos · aba LICITAÇÕES</span>
+            </div>
+            <div class="lic-kpi-grid">
+              <div class="lic-card accent-lime"><div class="lic-label">Total</div><div class="lic-value">${lic.length}</div></div>
+              <div class="lic-card accent-cyan"><div class="lic-label">Em andamento</div><div class="lic-value">${emAndamento}</div></div>
+              <div class="lic-card accent-amber"><div class="lic-label">Valor estimado</div><div class="lic-value" style="font-size:1.05rem">${fmtBRL(valorTotal)}</div></div>
+              <div class="lic-card accent-purple"><div class="lic-label">UFs</div><div class="lic-value">${ufs.length || '—'}</div></div>
+            </div>
+            <div class="module-filters" id="licFilters">
+              <input type="search" id="licSearch" placeholder="Buscar processo, órgão ou objeto..." />
+              <select id="licStatus"><option value="all">Todos os status</option></select>
+              <select id="licModalidade"><option value="all">Todas modalidades</option></select>
+              <span class="filter-count" id="licFilterCount">${lic.length} exibidos</span>
+            </div>
+            <div class="lic-table-wrap">
+              <table class="data-table" id="licTable">
+                <thead><tr>
+                  <th>Processo</th><th>Órgão</th><th>Modalidade</th><th>Objeto</th>
+                  <th>Status</th><th>Valor</th><th>Data</th><th></th>
+                </tr></thead>
+                <tbody id="licTbody"></tbody>
+              </table>
+            </div>
+          </section>`;
+
+        const statuses = [...new Set(lic.map(x => x.status).filter(Boolean))].sort();
+        const mods = [...new Set(lic.map(x => x.modalidade).filter(Boolean))].sort();
+        const selS = extraBlock.querySelector('#licStatus');
+        const selM = extraBlock.querySelector('#licModalidade');
+        statuses.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; selS.appendChild(o); });
+        mods.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; selM.appendChild(o); });
+
+        const renderLicRows = () => {
+          const q = (extraBlock.querySelector('#licSearch').value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const st = selS.value;
+          const md = selM.value;
+          const filtered = lic.filter(x => {
+            if (st !== 'all' && x.status !== st) return false;
+            if (md !== 'all' && x.modalidade !== md) return false;
+            if (!q) return true;
+            const blob = [x.processo, x.orgao, x.objeto, x.modalidade].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return blob.includes(q);
+          });
+          extraBlock.querySelector('#licFilterCount').textContent = filtered.length + ' exibidos';
+          extraBlock.querySelector('#licTbody').innerHTML = filtered.map(x => `
+            <tr>
+              <td><strong style="font-size:0.78rem">${esc(x.processo)}</strong></td>
+              <td>${esc(x.orgao)}</td>
+              <td><span class="pill">${esc(x.modalidade || '—')}</span></td>
+              <td class="lic-row-obj">${esc(x.objeto)}</td>
+              <td>${esc(x.status || '—')}</td>
+              <td style="white-space:nowrap">${x.valor ? fmtBRL(Number(x.valor)) : '—'}</td>
+              <td style="white-space:nowrap;font-size:0.78rem">${esc(String(x.data || '').slice(0, 10))}</td>
+              <td>${x._link ? `<a class="lic-link" href="${esc(x._link)}" target="_blank" rel="noopener">PNCP ↗</a>` : ''}</td>
+            </tr>`).join('') || `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted)">Nenhum processo com esses filtros</td></tr>`;
+        };
+        renderLicRows();
+        extraBlock.querySelector('#licSearch').addEventListener('input', renderLicRows);
+        selS.addEventListener('change', renderLicRows);
+        selM.addEventListener('change', renderLicRows);
         return;
       }
 
@@ -3243,94 +3327,253 @@
         extraBlock.hidden = false;
         const prof = rawData.profissionais || [];
 
+        // Sempre monta visão de analistas a partir dos contratos (filtros funcionam nos dois modos)
+        const byAnalista = {};
+        base.forEach(c => {
+          const a = ((c.analista || '—').trim()) || '—';
+          if (!byAnalista[a]) byAnalista[a] = { nome: a, contratos: 0, orgaos: new Set(), empresas: new Set(), vencidos: 0, criticos: 0, pend: 0 };
+          byAnalista[a].contratos++;
+          byAnalista[a].orgaos.add(c.municipio || c.nome || '');
+          if (c.empresa) byAnalista[a].empresas.add(c.empresa);
+          if (c.status === 'Vencido') byAnalista[a].vencidos++;
+          if (c.risco === 'alto' || c.status === 'Crítico') byAnalista[a].criticos++;
+          if (c.temPendenciaOp) byAnalista[a].pend++;
+        });
+        const analistas = Object.values(byAnalista).sort((a, b) => b.contratos - a.contratos);
+
         if (prof.length) {
-          const ativos = prof.filter(p => /ativo|regular/i.test(p.status || '') || !p.status).length;
-          const porEmpresa = {};
-          prof.forEach(p => { const e = p.empresa || '—'; porEmpresa[e] = (porEmpresa[e] || 0) + 1; });
           extraBlock.innerHTML = `
             <section class="module-panel">
               <div class="section-head-row"><h2>Profissionais</h2>
                 <span class="pill pill-ok">${prof.length} cadastrados · aba PROFISSIONAIS</span>
               </div>
-              <div class="top-kpi-grid" style="margin-bottom:16px">
-                <div class="kpi-card"><div class="kpi-label">Total</div><div class="kpi-value">${prof.length}</div></div>
-                <div class="kpi-card"><div class="kpi-label">Ativos</div><div class="kpi-value">${ativos}</div></div>
-                ${Object.entries(porEmpresa).map(([e,n]) => `<div class="kpi-card"><div class="kpi-label">${esc(e)}</div><div class="kpi-value">${n}</div></div>`).join('')}
+              <div class="module-filters">
+                <input type="search" id="profSearch" placeholder="Buscar nome, função ou órgão..." />
+                <select id="profEmpresa"><option value="all">Todas empresas</option></select>
+                <select id="profStatus"><option value="all">Todos status</option></select>
+                <span class="filter-count" id="profCount">${prof.length} exibidos</span>
               </div>
-              <div class="table-wrap"><table class="data-table"><thead><tr>
+              <div class="lic-table-wrap"><table class="data-table"><thead><tr>
                 <th>Nome</th><th>Função</th><th>Contrato/Órgão</th><th>Empresa</th><th>Status</th><th>Admissão</th><th>Contato</th>
-              </tr></thead><tbody>
-                ${prof.map(p => `<tr>
-                  <td>${esc(p.nome)}</td><td>${esc(p.funcao)}</td><td>${esc(p.contrato)}</td>
-                  <td>${esc(p.empresa)}</td><td><span class="pill">${esc(p.status||'Ativo')}</span></td>
-                  <td>${esc(p.admissao)}</td><td>${esc(p.contato)}</td>
-                </tr>`).join('')}
-              </tbody></table></div>
+              </tr></thead><tbody id="profTbody"></tbody></table></div>
             </section>`;
-        } else {
-          // Visão derivada de analistas + objetos dos contratos (sem inventar pessoas)
-          const byAnalista = {};
-          base.forEach(c => {
-            const a = (c.analista || '—').trim() || '—';
-            if (!byAnalista[a]) byAnalista[a] = { nome: a, contratos: 0, orgaos: new Set(), empresas: new Set() };
-            byAnalista[a].contratos++;
-            byAnalista[a].orgaos.add(c.municipio || c.nome || '');
-            byAnalista[a].empresas.add(c.empresa || '');
-          });
-          const list = Object.values(byAnalista).sort((a,b) => b.contratos - a.contratos);
-          extraBlock.innerHTML = `
-            <section class="module-panel">
-              <div class="section-head-row"><h2>Profissionais</h2>
-                <span class="pill pill-muted">Derivado de analistas nos contratos</span>
-              </div>
-              <div class="empty-state" style="padding:16px;border:1px dashed var(--border);border-radius:12px;margin-bottom:16px">
-                <p style="margin:0;font-size:13px">Para cadastro individual, crie a aba <code>PROFISSIONAIS</code> com: Nome · CPF · Função · Contrato/Órgão · Empresa · Status · Admissão · Contato</p>
-              </div>
-              <div class="table-wrap"><table class="data-table"><thead><tr>
-                <th>Analista responsável</th><th>Contratos</th><th>Órgãos</th><th>Empresas</th>
-              </tr></thead><tbody>
-                ${list.map(a => `<tr>
-                  <td>${esc(a.nome)}</td><td>${a.contratos}</td>
-                  <td>${a.orgaos.size}</td><td>${[...a.empresas].filter(Boolean).map(esc).join(', ') || '—'}</td>
-                </tr>`).join('')}
-              </tbody></table></div>
-            </section>`;
+          const empresas = [...new Set(prof.map(p => p.empresa).filter(Boolean))].sort();
+          const statuses = [...new Set(prof.map(p => p.status || 'Ativo'))].sort();
+          const se = extraBlock.querySelector('#profEmpresa');
+          const ss = extraBlock.querySelector('#profStatus');
+          empresas.forEach(e => { const o = document.createElement('option'); o.value = e; o.textContent = e; se.appendChild(o); });
+          statuses.forEach(e => { const o = document.createElement('option'); o.value = e; o.textContent = e; ss.appendChild(o); });
+          const draw = () => {
+            const q = (extraBlock.querySelector('#profSearch').value || '').toLowerCase();
+            const fe = se.value, fs = ss.value;
+            const f = prof.filter(p => {
+              if (fe !== 'all' && p.empresa !== fe) return false;
+              if (fs !== 'all' && (p.status || 'Ativo') !== fs) return false;
+              if (!q) return true;
+              return [p.nome, p.funcao, p.contrato, p.empresa].join(' ').toLowerCase().includes(q);
+            });
+            extraBlock.querySelector('#profCount').textContent = f.length + ' exibidos';
+            extraBlock.querySelector('#profTbody').innerHTML = f.map(p => `<tr>
+              <td><strong>${esc(p.nome)}</strong></td><td>${esc(p.funcao)}</td><td>${esc(p.contrato)}</td>
+              <td>${esc(p.empresa)}</td><td><span class="pill">${esc(p.status || 'Ativo')}</span></td>
+              <td>${esc(p.admissao)}</td><td>${esc(p.contato)}</td>
+            </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted)">Nenhum resultado</td></tr>`;
+          };
+          draw();
+          extraBlock.querySelector('#profSearch').addEventListener('input', draw);
+          se.addEventListener('change', draw);
+          ss.addEventListener('change', draw);
+          return;
         }
+
+        // Derivado de analistas
+        extraBlock.innerHTML = `
+          <section class="module-panel">
+            <div class="section-head-row">
+              <h2>Profissionais</h2>
+              <span class="pill pill-muted">${analistas.length} analistas · derivado dos contratos</span>
+            </div>
+            <div class="hint-banner">
+              Para cadastro individual, crie a aba <code>PROFISSIONAIS</code> com: Nome · CPF · Função · Contrato/Órgão · Empresa · Status · Admissão · Contato.
+              Enquanto isso, a visão abaixo agrupa a carga por <strong>analista responsável</strong>.
+            </div>
+            <div class="lic-kpi-grid">
+              <div class="lic-card accent-lime"><div class="lic-label">Analistas</div><div class="lic-value">${analistas.length}</div></div>
+              <div class="lic-card"><div class="lic-label">Contratos cobertos</div><div class="lic-value">${base.length}</div></div>
+              <div class="lic-card accent-amber"><div class="lic-label">Com vencidos</div><div class="lic-value">${analistas.filter(a => a.vencidos).length}</div></div>
+              <div class="lic-card accent-cyan"><div class="lic-label">Com pendências</div><div class="lic-value">${analistas.filter(a => a.pend).length}</div></div>
+            </div>
+            <div class="module-filters">
+              <input type="search" id="anSearch" placeholder="Buscar analista..." />
+              <select id="anEmpresa">
+                <option value="all">Todas empresas</option>
+                <option value="PROSEG">PROSEG</option>
+                <option value="PROSERVICE">PROSERVICE</option>
+              </select>
+              <select id="anFocus">
+                <option value="all">Todos</option>
+                <option value="vencidos">Com vencidos</option>
+                <option value="pend">Com pendências</option>
+                <option value="criticos">Com risco alto</option>
+              </select>
+              <span class="filter-count" id="anCount">${analistas.length} exibidos</span>
+            </div>
+            <div class="lic-table-wrap">
+              <table class="data-table">
+                <thead><tr>
+                  <th>Analista responsável</th><th>Contratos</th><th>Órgãos</th><th>Empresas</th>
+                  <th>Vencidos</th><th>Risco alto</th><th>Pendências</th>
+                </tr></thead>
+                <tbody id="anTbody"></tbody>
+              </table>
+            </div>
+          </section>`;
+
+        const drawAn = () => {
+          const q = (extraBlock.querySelector('#anSearch').value || '').toLowerCase();
+          const fe = extraBlock.querySelector('#anEmpresa').value;
+          const ff = extraBlock.querySelector('#anFocus').value;
+          const f = analistas.filter(a => {
+            if (q && !a.nome.toLowerCase().includes(q)) return false;
+            if (fe !== 'all' && ![...a.empresas].some(e => (e || '').toUpperCase().includes(fe))) return false;
+            if (ff === 'vencidos' && !a.vencidos) return false;
+            if (ff === 'pend' && !a.pend) return false;
+            if (ff === 'criticos' && !a.criticos) return false;
+            return true;
+          });
+          extraBlock.querySelector('#anCount').textContent = f.length + ' exibidos';
+          extraBlock.querySelector('#anTbody').innerHTML = f.map(a => `<tr>
+            <td><strong>${esc(a.nome)}</strong></td>
+            <td>${a.contratos}</td>
+            <td>${a.orgaos.size}</td>
+            <td>${[...a.empresas].filter(Boolean).map(esc).join(', ') || '—'}</td>
+            <td>${a.vencidos ? `<span class="pill pill-danger">${a.vencidos}</span>` : '0'}</td>
+            <td>${a.criticos ? `<span class="pill pill-warn">${a.criticos}</span>` : '0'}</td>
+            <td>${a.pend ? `<span class="pill pill-warn">${a.pend}</span>` : '0'}</td>
+          </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted)">Nenhum analista com esses filtros</td></tr>`;
+        };
+        drawAn();
+        extraBlock.querySelector('#anSearch').addEventListener('input', drawAn);
+        extraBlock.querySelector('#anEmpresa').addEventListener('change', drawAn);
+        extraBlock.querySelector('#anFocus').addEventListener('change', drawAn);
         return;
       }
 
       if (mod === 'orgaos') {
         const map = {};
         base.forEach(c => {
-          if (!map[c.nome]) map[c.nome] = { nome: c.nome, empresa: c.empresa, tipos: new Set(), status: c.status, risco: c.risco, dias: c.dias, analista: c.analista, pend: c.temPendenciaOp, objetos: [] };
-          map[c.nome].tipos.add(c.tipo);
-          map[c.nome].objetos.push(c.objeto);
-          if (c.temPendenciaOp) map[c.nome].pend = true;
+          const key = c.nome || c.municipio || '—';
+          if (!map[key]) map[key] = {
+            nome: key, empresa: c.empresa, tipos: new Set(), status: c.status, risco: c.risco,
+            dias: c.dias, analista: c.analista, pend: !!c.temPendenciaOp, count: 0
+          };
+          map[key].tipos.add(c.tipo);
+          map[key].count++;
+          if (c.temPendenciaOp) map[key].pend = true;
+          // prioriza status mais crítico
+          const rank = { Vencido: 4, Crítico: 3, Atenção: 2, OK: 1, Encerrado: 0 };
+          if ((rank[c.status] || 0) > (rank[map[key].status] || 0)) {
+            map[key].status = c.status;
+            map[key].risco = c.risco;
+            map[key].dias = c.dias;
+          }
+          if (c.empresa && !map[key].empresa) map[key].empresa = c.empresa;
         });
-        const list = Object.values(map).sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+        const list = Object.values(map).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
         extraBlock.hidden = false;
+        // esconde lista genérica de contratos neste módulo para evitar "dois títulos"
+        if (tableSection) tableSection.style.display = 'none';
+
         extraBlock.innerHTML = `
           <section class="module-panel">
-            <div class="section-head-row"><h2>Órgãos Públicos</h2>
-              <span class="pill">${list.length} órgãos / municípios</span>
+            <div class="section-head-row">
+              <h2>Órgãos Públicos</h2>
+              <span class="pill" id="orgTotalPill">${list.length} órgãos / municípios</span>
             </div>
-            <div class="data-table-wrap"><table class="data-table"><thead><tr>
-              <th>Órgão / Município</th><th>Empresa</th><th>Regime</th><th>Status</th><th>Risco</th><th>Dias</th><th>Analista</th><th>Pend.</th>
-            </tr></thead><tbody>
-            ${list.map(o => `<tr>
-              <td><strong>${esc(o.nome)}</strong></td>
-              <td>${renderEmpresaBadge(o.empresa)}</td>
-              <td>${[...o.tipos].map(t => renderRegimeBadge(t)).join(' ')}</td>
-              <td>${esc(o.status)}</td>
-              <td><span class="pill ${o.risco==='alto'?'pill-danger':o.risco==='medio'?'pill-warn':'pill-ok'}">${esc(o.risco||'—')}</span></td>
-              <td>${o.dias != null ? o.dias : '—'}</td>
-              <td>${esc(o.analista)}</td>
-              <td>${o.pend ? '<span class="pill pill-warn">Sim</span>' : '—'}</td>
-            </tr>`).join('')}
-            </tbody></table></div>
+            <div class="lic-kpi-grid">
+              <div class="lic-card accent-lime"><div class="lic-label">Total</div><div class="lic-value">${list.length}</div></div>
+              <div class="lic-card accent-amber"><div class="lic-label">Com pendência</div><div class="lic-value">${list.filter(o => o.pend).length}</div></div>
+              <div class="lic-card accent-cyan"><div class="lic-label">Vencidos / críticos</div><div class="lic-value">${list.filter(o => o.status === 'Vencido' || o.status === 'Crítico' || o.risco === 'alto').length}</div></div>
+              <div class="lic-card"><div class="lic-label">OK</div><div class="lic-value">${list.filter(o => o.status === 'OK').length}</div></div>
+            </div>
+            <div class="module-filters">
+              <input type="search" id="orgSearch" placeholder="Buscar órgão ou município..." />
+              <select id="orgEmpresa">
+                <option value="all">Empresa</option>
+                <option value="PROSEG">PROSEG</option>
+                <option value="PROSERVICE">PROSERVICE</option>
+              </select>
+              <select id="orgRegime">
+                <option value="all">Regime</option>
+                <option value="Saúde">Saúde</option>
+                <option value="CLT">CLT</option>
+              </select>
+              <select id="orgStatus">
+                <option value="all">Status</option>
+                <option value="OK">OK</option>
+                <option value="Atenção">Atenção</option>
+                <option value="Crítico">Crítico</option>
+                <option value="Vencido">Vencido</option>
+                <option value="Encerrado">Encerrado</option>
+              </select>
+              <select id="orgPend">
+                <option value="all">Pendências</option>
+                <option value="sim">Com pendência</option>
+                <option value="nao">Sem pendência</option>
+              </select>
+              <span class="filter-count" id="orgCount">${list.length} exibidos</span>
+            </div>
+            <div class="lic-table-wrap">
+              <table class="data-table">
+                <thead><tr>
+                  <th>Órgão / Município</th><th>Empresa</th><th>Regime</th><th>Status</th>
+                  <th>Risco</th><th>Dias</th><th>Analista</th><th>Pend.</th>
+                </tr></thead>
+                <tbody id="orgTbody"></tbody>
+              </table>
+            </div>
           </section>`;
+
+        const drawOrg = () => {
+          const q = (extraBlock.querySelector('#orgSearch').value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const fe = extraBlock.querySelector('#orgEmpresa').value;
+          const fr = extraBlock.querySelector('#orgRegime').value;
+          const fs = extraBlock.querySelector('#orgStatus').value;
+          const fp = extraBlock.querySelector('#orgPend').value;
+          const f = list.filter(o => {
+            if (fe !== 'all' && !(o.empresa || '').toUpperCase().includes(fe)) return false;
+            if (fr !== 'all' && ![...o.tipos].includes(fr)) return false;
+            if (fs !== 'all' && o.status !== fs) return false;
+            if (fp === 'sim' && !o.pend) return false;
+            if (fp === 'nao' && o.pend) return false;
+            if (q) {
+              const blob = (o.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              if (!blob.includes(q)) return false;
+            }
+            return true;
+          });
+          extraBlock.querySelector('#orgCount').textContent = f.length + ' exibidos';
+          extraBlock.querySelector('#orgTotalPill').textContent = f.length + ' de ' + list.length + ' órgãos';
+          extraBlock.querySelector('#orgTbody').innerHTML = f.map(o => `<tr>
+            <td><strong>${esc(o.nome)}</strong></td>
+            <td>${typeof renderEmpresaBadge === 'function' ? renderEmpresaBadge(o.empresa) : esc(o.empresa || '—')}</td>
+            <td>${[...o.tipos].map(t => typeof renderRegimeBadge === 'function' ? renderRegimeBadge(t) : esc(t)).join(' ')}</td>
+            <td>${esc(o.status || '—')}</td>
+            <td><span class="pill ${o.risco === 'alto' ? 'pill-danger' : o.risco === 'medio' ? 'pill-warn' : 'pill-ok'}">${esc(o.risco || '—')}</span></td>
+            <td>${o.dias != null ? o.dias : '—'}</td>
+            <td>${esc(o.analista || '—')}</td>
+            <td>${o.pend ? '<span class="pill pill-warn">Sim</span>' : '—'}</td>
+          </tr>`).join('') || `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted)">Nenhum órgão com esses filtros</td></tr>`;
+        };
+        drawOrg();
+        ['orgSearch', 'orgEmpresa', 'orgRegime', 'orgStatus', 'orgPend'].forEach(id => {
+          const el = extraBlock.querySelector('#' + id);
+          el.addEventListener(id === 'orgSearch' ? 'input' : 'change', drawOrg);
+        });
         return;
       }
+
 
       if (mod === 'relatorios') {
         extraBlock.hidden = false;
@@ -4127,7 +4370,7 @@
       try {
         const p = new URLSearchParams(window.location.search);
         const mod = p.get('module');
-        const valid = ['overview','proseg','proservice','contratos','financeiro','licitacoes','operacional','profissionais','orgaos','pendencias','relatorios'];
+        const valid = ['overview','proseg','proservice','contratos','licitacoes','operacional','profissionais','orgaos','pendencias','relatorios'];
         if (mod && valid.includes(mod)) state.module = mod;
         const company = p.get('company');
         if (company && ['all','proseg','proservice'].includes(company)) {
@@ -4275,7 +4518,7 @@
           ativarModulo('contratos', { tab: 'todos', status: 'all', inspectorMode: null });
           return;
         }
-        if (module === 'financeiro' || module === 'licitacoes' || module === 'profissionais' || module === 'orgaos' || module === 'relatorios') {
+        if (module === 'licitacoes' || module === 'profissionais' || module === 'orgaos' || module === 'relatorios') {
           ativarModulo(module, { status: 'all', inspectorMode: null });
           return;
         }
