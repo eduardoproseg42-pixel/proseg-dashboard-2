@@ -1,0 +1,111 @@
+# Sync diário PNCP → Google Sheet (aba LICITAÇÕES)
+# Dashboard PROSEG lê essa aba no botão Atualizar.
+#
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   GOOGLE_SHEET_ID              — ID da planilha
+#   GOOGLE_SERVICE_ACCOUNT_JSON  — conteúdo completo do JSON da service account
+#
+# Variables opcionais (Settings → Secrets and variables → Actions → Variables):
+#   PNCP_UFS          — ex: RN,PB,CE,BA,PE,TO,RR
+#   PNCP_KEYWORDS     — ex: limpeza,vigilancia,saude,medico
+#   PNCP_MAX_PAGES    — ex: 10
+#   GOOGLE_SHEET_TAB  — padrão: LICITAÇÕES
+
+name: PNCP Sync → Licitações
+
+on:
+  schedule:
+    # Todos os dias às 10:00 UTC (07:00 horário de Brasília)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      ufs:
+        description: 'UFs (vírgula). Vazio = usa variable PNCP_UFS ou padrão'
+        required: false
+        default: ''
+      keywords:
+        description: 'Palavras-chave (vírgula). Vazio = variable PNCP_KEYWORDS'
+        required: false
+        default: ''
+      max_pages:
+        description: 'Máx. páginas por UF (50 itens/página)'
+        required: false
+        default: '10'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pncp-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync PNCP
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: pncp-sync/package.json
+
+      - name: Install dependencies
+        working-directory: pncp-sync
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Prepare service account credentials
+        working-directory: pncp-sync
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Secret GOOGLE_SERVICE_ACCOUNT_JSON não configurado"
+            exit 1
+          fi
+          mkdir -p credentials
+          echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > credentials/service-account.json
+          # valida JSON mínimo
+          node -e "JSON.parse(require('fs').readFileSync('credentials/service-account.json','utf8')); console.log('credentials OK')"
+
+      - name: Run PNCP sync → Google Sheets
+        working-directory: pncp-sync
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_APPLICATION_CREDENTIALS: ./credentials/service-account.json
+          GOOGLE_SHEET_TAB: ${{ vars.GOOGLE_SHEET_TAB || 'LICITAÇÕES' }}
+          SHEETS_REPLACE: 'true'
+          OUTPUT_MODE: sheets
+          PNCP_UFS: ${{ inputs.ufs || vars.PNCP_UFS || 'RN,PB,CE,BA,PE,TO,RR' }}
+          PNCP_KEYWORDS: ${{ inputs.keywords || vars.PNCP_KEYWORDS || 'limpeza,vigilancia,portaria,saude,medico,enfermagem,motorista,transporte' }}
+          PNCP_MAX_PAGES: ${{ inputs.max_pages || vars.PNCP_MAX_PAGES || '10' }}
+          PNCP_DELAY_MS: '400'
+        run: |
+          if [ -z "$GOOGLE_SHEET_ID" ]; then
+            echo "::error::Secret GOOGLE_SHEET_ID não configurado"
+            exit 1
+          fi
+          echo "UFs=$PNCP_UFS"
+          echo "Keywords=$PNCP_KEYWORDS"
+          echo "Max pages=$PNCP_MAX_PAGES"
+          echo "Sheet tab=$GOOGLE_SHEET_TAB"
+          node src/sync.js
+
+      - name: Cleanup credentials
+        if: always()
+        working-directory: pncp-sync
+        run: rm -f credentials/service-account.json
+
+      - name: Summary
+        if: success()
+        run: |
+          echo "### PNCP Sync concluído" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Planilha atualizada na aba **LICITAÇÕES**" >> $GITHUB_STEP_SUMMARY
+          echo "- Abra o dashboard HTML e clique em **Atualizar**" >> $GITHUB_STEP_SUMMARY
